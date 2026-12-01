@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DAYS, openingLabel, validateHours, type OpeningHours } from '../lib/hours.ts';
+import { DAYS, openingLabel, parseOpeningHours, validateHours, type OpeningHours } from '../lib/hours.ts';
+
+test('parseOpeningHours parses schedule strings and handles blank schedules', () => {
+  assert.deepEqual(parseOpeningHours(''), []);
+  assert.equal(openingLabel([], 'Australia/Melbourne'), 'See opening hours');
+  const parsed = parseOpeningHours('Tu-Th 11:30–21:30; Fr 11:30–22:30; Sa 12:00–22:30; Su 12:00–21:00');
+  assert.equal(parsed.length, 7);
+  assert.equal(parsed[0].opens, undefined);
+  assert.deepEqual(parsed[4], { day: 'Friday', opens: '11:30', closes: '22:30' });
+});
 
 const hours: OpeningHours[] = DAYS.map(day => day === 'Monday' ? { day } : { day, opens: '09:00', closes: '17:00' });
 const at = (date: string, zone = 'America/New_York') => openingLabel(hours, zone, new Date(date));

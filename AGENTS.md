@@ -34,8 +34,7 @@ illustrations and palette rather than adding unrelated assets.
   allergens, `availability` and `isNew`. `validateMenu()` runs at import and in tests.
 - `content/lunch.ts`: Tuesday–Friday tickets and `lunchWindow`; `validateLunch()` checks dish references,
   sold-out dishes, prices and that the window sits inside each day's hours.
-- `content/business.ts`: name, Thai name, contact details, address, getting-here lines, `hours`,
-  allergen and price notes, Contact copy.
+- `content/business.ts`: setup literals (`thaiName`, `headline`, `introduction`, `publicEmail`, `publicPhone`, `mapAddress`, `heroSignLocation`, `openingSchedule`), allergen and price notes, Contact copy. `components/kitchen-details.tsx` holds the getting-here transport lines (`gettingHereHome`, `gettingHereVisit`).
 - Page copy lives in `app/page.tsx`, `app/menu/page.tsx`, `app/visit/page.tsx`, `app/contact/page.tsx`
   and `app/not-found.tsx`.
 - Artwork lives in `components/art/` (hero scene, tiffin, chilli-o-meter, station motifs, tableware,

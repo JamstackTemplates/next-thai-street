@@ -11,12 +11,17 @@ const DAY_URL: Record<string, string> = {
 export function businessStructuredData() {
   const url = absoluteUrl('/');
   const menu = absoluteUrl('/menu/');
-  const { address } = business;
+  const openingHoursSpecification = business.hours.filter(day => day.opens && day.closes).map(day => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: DAY_URL[day.day],
+    opens: day.opens,
+    closes: day.closes,
+  }));
   return {
     '@context': 'https://schema.org',
     '@type': 'Restaurant',
     name: business.name,
-    alternateName: business.thaiName,
+    ...(business.thaiName ? { alternateName: business.thaiName } : {}),
     description: business.introduction,
     servesCuisine: 'Thai',
     priceRange: '$$',
@@ -26,20 +31,8 @@ export function businessStructuredData() {
     ...(menu ? { hasMenu: menu } : {}),
     ...(url ? { image: `${url}og.png` } : {}),
     acceptsReservations: false,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: address.street,
-      addressLocality: address.locality,
-      addressRegion: address.region,
-      postalCode: address.postcode,
-      addressCountry: address.countryCode,
-    },
-    openingHoursSpecification: business.hours.filter(day => day.opens && day.closes).map(day => ({
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: DAY_URL[day.day],
-      opens: day.opens,
-      closes: day.closes,
-    })),
+    ...(business.mapAddress ? { address: business.mapAddress } : {}),
+    ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
   };
 }
 

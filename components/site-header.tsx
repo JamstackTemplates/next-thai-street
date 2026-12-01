@@ -19,13 +19,15 @@ export function SiteHeader() {
       <div className="bg-[var(--header-bg)] shadow-[inset_0_-1px_0_rgba(255,210,63,.25)]">
         <div className="wrap flex flex-wrap items-center gap-x-6 gap-y-1 py-2.5 md:min-h-[4.85rem] md:flex-nowrap">
           <SiteLink href="/" className="mr-auto flex items-baseline gap-3 no-underline" aria-label={`${business.name} home`}>
-            <span lang="th" className="font-sign text-[2rem] leading-none text-[var(--sign-yellow)] drop-shadow-[0_2px_6px_rgba(255,180,40,.35)] sm:text-[2.4rem]">{business.thaiName}</span>
+            {business.thaiName ? <span lang="th" className="font-sign text-[2rem] leading-none text-[var(--sign-yellow)] drop-shadow-[0_2px_6px_rgba(255,180,40,.35)] sm:text-[2.4rem]">{business.thaiName}</span> : null}
             <span className="font-display text-[1.15rem] font-semibold tracking-[.08em] uppercase">{business.name}</span>
           </SiteLink>
-          <span className="hidden rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[.88rem] font-semibold lg:inline-flex lg:items-center lg:gap-2">
-            <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-[var(--sign-yellow)] shadow-[0_0_8px_var(--sign-yellow)]" />
-            <OpenBadge hours={business.hours} />
-          </span>
+          {business.hours.length > 0 ? (
+            <span className="hidden rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[.88rem] font-semibold lg:inline-flex lg:items-center lg:gap-2">
+              <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-[var(--sign-yellow)] shadow-[0_0_8px_var(--sign-yellow)]" />
+              <OpenBadge hours={business.hours} />
+            </span>
+          ) : null}
           <div className="order-2 md:order-3"><DarkModeToggle /></div>
           <nav aria-label="Main" className="order-3 -mx-2 flex w-full gap-1 overflow-x-auto md:order-2 md:mx-0 md:w-auto">
             {NAV.map(item => (

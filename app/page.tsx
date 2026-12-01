@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { CrowdBand, FindTheSoi, HeatBand, Hero, LunchBand, Stations } from '../components/home';
+import { business, headline } from '../content/business';
 import { absoluteUrl } from '../lib/paths';
 import { businessStructuredData, jsonLd } from '../lib/structured-data';
 
@@ -11,11 +12,8 @@ export default function HomePage() {
   return (
     <>
       <Hero>
-        <Hero.Heading>Wok-hot Thai street food, as fiery as you like.</Hero.Heading>
-        <Hero.Introduction>
-          Stir-fries, curries and noodles cooked to order on Melbourne’s friendliest soi. Pick your heat
-          from <i>mai phet</i> to <i>phet mak mak</i>.
-        </Hero.Introduction>
+        <Hero.Heading>{headline}</Hero.Heading>
+        <Hero.Introduction>{business.introduction}</Hero.Introduction>
         <Hero.Actions>
           <Hero.Primary href="/menu/">See the menu</Hero.Primary>
           <Hero.Secondary href="/menu/#lunch">Today’s lunch special</Hero.Secondary>

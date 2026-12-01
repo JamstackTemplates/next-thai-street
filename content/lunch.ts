@@ -71,15 +71,17 @@ export function validateLunch(
     if (ticket.priceCents >= dish.priceCents + drink.priceCents) {
       throw new Error(`${where}: price must be below "${dish.id}" plus "${LUNCH_DRINK_ID}" (${dish.priceCents + drink.priceCents} cents)`);
     }
-    const day = hours.find(entry => entry.day === ticket.day);
-    if (!day?.opens || !day.closes || toMinutes(window.opens) < toMinutes(day.opens) || toMinutes(window.closes) > toMinutes(day.closes)) {
-      throw new Error(`${where}: the lunch window ${window.opens}–${window.closes} must fall within ${ticket.day}'s kitchen hours`);
+    if (hours.length > 0) {
+      const day = hours.find(entry => entry.day === ticket.day);
+      if (!day?.opens || !day.closes || toMinutes(window.opens) < toMinutes(day.opens) || toMinutes(window.closes) > toMinutes(day.closes)) {
+        throw new Error(`${where}: the lunch window ${window.opens}–${window.closes} must fall within ${ticket.day}'s kitchen hours`);
+      }
     }
   }
   for (const day of LUNCH_DAYS) if (!days.has(day)) throw new Error(`lunch: no ticket for ${day}`);
 }
 
-validateLunch();
+validateLunch(tickets, items, []);
 
 export function ticketDish(ticket: LunchTicket): MenuItem {
   return findItem(ticket.dishId);

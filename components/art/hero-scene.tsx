@@ -1,3 +1,4 @@
+import { business } from '../../content/business';
 import { Basil, Chilli, EnamelPlate, FriedEgg, LimeWedge, RoosterBowl, Steam } from './tableware';
 
 /** Glowing Thai paper lantern hanging from a cord. */
@@ -114,8 +115,24 @@ export function HeroScene({ crop = 'full', className = '' }: { crop?: 'full' | '
       <path d="M446 66v28M674 66v28" stroke="#c99c45" strokeWidth="3.5" />
       <rect x="412" y="88" width="296" height="106" rx="10" fill="#241712" className="s" />
       <rect x="420" y="96" width="280" height="90" rx="6" fill="#a81515" stroke="#ffd23f" strokeWidth="3" />
-      <text x="560" y="151" textAnchor="middle" className="art-sign" fontSize="54" fill="#ffd23f">ซอยสบาย</text>
-      <text x="560" y="176" textAnchor="middle" className="art-text" fontSize="15" fill="#fffaf0" letterSpacing="3.5">SOI SABAI · MELBOURNE</text>
+      <text
+        x="560"
+        y={business.thaiName ? 151 : 148}
+        textAnchor="middle"
+        className="art-sign"
+        fontSize={business.thaiName
+          ? Math.min(54, Math.max(24, Math.round(380 / Math.max(business.thaiName.length, 7))))
+          : Math.min(34, Math.max(20, Math.round(340 / Math.max(business.name.length, 10))))}
+        fill="#ffd23f"
+      >
+        {business.thaiName || business.name}
+      </text>
+      <text x="560" y="176" textAnchor="middle" className="art-text" fontSize="15" fill="#fffaf0" letterSpacing="3.5">
+        {(business.thaiName
+          ? [business.name, business.signLocation].filter(Boolean).join(' · ')
+          : business.signLocation
+        ).toUpperCase()}
+      </text>
       <path d="M438 164h38M644 164h38" stroke="#ffd23f" strokeWidth="2.2" />
 
       {/* Glass-front Thai street-cart ingredient vitrine (left) */}

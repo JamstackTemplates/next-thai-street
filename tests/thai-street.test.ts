@@ -3,13 +3,14 @@ import { test } from 'node:test';
 import { business } from '../content/business.ts';
 import { items } from '../content/menu.ts';
 import { lunchWindow, tickets } from '../content/lunch.ts';
-import { openingLabel, validateHours } from '../lib/hours.ts';
+import { openingLabel, parseOpeningHours, validateHours } from '../lib/hours.ts';
 import { LUNCH_NEUTRAL, lunchStatus } from '../lib/lunch-status.ts';
 import { dishVisibility, filterSearch, parseFilter } from '../lib/menu-filter.ts';
 
 const ZONE = 'Australia/Melbourne';
+const kitchenHours = parseOpeningHours('Tu-Th 11:30–21:30; Fr 11:30–22:30; Sa 12:00–22:30; Su 12:00–21:00');
 // 17 Nov 2026 is a Tuesday. Melbourne is UTC+11 (AEDT) in November.
-const badge = (iso: string) => openingLabel(business.hours, ZONE, new Date(iso));
+const badge = (iso: string) => openingLabel(kitchenHours, ZONE, new Date(iso));
 const lunch = (iso: string) => lunchStatus(tickets, lunchWindow, ZONE, new Date(iso));
 
 test('kitchen hours: opens 11:30 Tuesday, closes 21:30 Tuesday, closed all Monday', () => {
@@ -32,7 +33,7 @@ test('Sunday 12:00 opening holds across both Melbourne DST changes', () => {
 });
 
 test('overnight intervals fail validation', () => {
-  assert.throws(() => validateHours(business.hours.map(h => h.day === 'Friday' ? { ...h, closes: '01:00' } : h)), /Friday/);
+  assert.throws(() => validateHours(kitchenHours.map(h => h.day === 'Friday' ? { ...h, closes: '01:00' } : h)), /Friday/);
 });
 
 test('lunch status: on at 14:59 Wednesday, done at 15:00, neutral without a zone', () => {

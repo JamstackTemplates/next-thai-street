@@ -5,10 +5,11 @@ import { mapDirectionsUrl } from '../lib/maps';
 import { ChilliOMeter, ChilliPods } from './art/chilli-o-meter';
 import { CounterEdge, SignRule, ThaiLatticeBorder } from './art/dividers';
 import { HeroScene } from './art/hero-scene';
-import { BikeIcon, PinIcon, TrainIcon, TramIcon } from './art/icons';
+import { PinIcon } from './art/icons';
 import { StationMotif } from './art/station-motif';
 import { Tiffin } from './art/tiffin';
 import { HoursBoard } from './hours-board';
+import { gettingHereHome } from './kitchen-details';
 import { LunchTickets } from './lunch-tickets';
 import { OpenBadge } from './open-badge';
 import { SiteLink } from './site-link';
@@ -25,8 +26,7 @@ function HeroSection({ children }: Children) {
       <div className="wrap relative grid gap-8 pb-10 pt-5 md:min-h-[40rem] md:grid-cols-[minmax(0,.95fr)_minmax(0,1.3fr)] md:items-center md:pb-0 md:pt-8">
         <div className="relative z-10 md:pb-24">
           <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--steel-3)] bg-[var(--raised)] px-3.5 py-1 text-[.85rem] font-bold tracking-[.04em] text-ink shadow-xs">
-            <span lang="th" className="text-accent-ink">ซอยสบาย</span>
-            <span aria-hidden="true">·</span>
+            {business.thaiName ? <><span lang="th" className="text-accent-ink">{business.thaiName}</span><span aria-hidden="true">·</span></> : null}
             <span>WALK-IN THAI STREET STALL</span>
           </p>
           {children}
@@ -66,13 +66,18 @@ function HeroSecondary({ href, children }: LinkProps) {
 
 /** Open-now badge and address under the actions. No copy: both come from content. */
 function HeroDetails() {
+  if (!business.hours.length && !business.mapAddress) return null;
   return (
     <div className="mt-7 grid gap-2.5 text-[1rem] font-semibold">
-      <p className="inline-flex w-fit items-center gap-2 rounded-full border border-line bg-[var(--surface)] px-4 py-1.5 text-ink shadow-xs">
-        <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />
-        <OpenBadge hours={business.hours} />
-      </p>
-      <p className="flex items-start gap-2"><PinIcon className="mt-0.5 text-accent-ink" /><a href={mapDirectionsUrl(business.address.mapQuery)} className="underline-offset-4 hover:underline">{addressLine()}</a></p>
+      {business.hours.length > 0 ? (
+        <p className="inline-flex w-fit items-center gap-2 rounded-full border border-line bg-[var(--surface)] px-4 py-1.5 text-ink shadow-xs">
+          <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />
+          <OpenBadge hours={business.hours} />
+        </p>
+      ) : null}
+      {business.mapAddress ? (
+        <p className="flex items-start gap-2"><PinIcon className="mt-0.5 text-accent-ink" /><a href={mapDirectionsUrl(business.mapAddress)} className="underline-offset-4 hover:underline">{addressLine()}</a></p>
+      ) : null}
     </div>
   );
 }
@@ -280,17 +285,13 @@ function FindSection({ children }: Children) {
 
 function FindSign({ title, children, href, linkLabel }: Children & { title: string; href: string; linkLabel: string }) {
   return (
-    <div className="md:col-span-7">
+    <div className={business.hours.length > 0 ? 'md:col-span-7' : 'md:col-span-12'}>
       <div className="soi-sign p-7 sm:p-9">
-        <p lang="th" className="font-sign text-[1.7rem] leading-none text-[#ffd23f]">{business.thaiName}</p>
+        {business.thaiName ? <p lang="th" className="font-sign text-[1.7rem] leading-none text-[#ffd23f]">{business.thaiName}</p> : null}
         <h2 id="find-title" className="font-display mt-2 text-[clamp(2rem,5vw,3.1rem)] leading-none">{title}</h2>
-        <p className="mt-5 flex items-start gap-2 text-[1.15rem] font-semibold"><PinIcon className="mt-1" />{addressLine()}</p>
+        {business.mapAddress ? <p className="mt-5 flex items-start gap-2 text-[1.15rem] font-semibold"><PinIcon className="mt-1" />{addressLine()}</p> : null}
         <div className="mt-4 max-w-md text-[1.02rem] text-[#e4ecff]">{children}</div>
-        <ul className="mt-5 grid gap-1.5 text-[.98rem]">
-          <li className="flex gap-2"><TramIcon className="mt-0.5" />{business.gettingHere.tram}</li>
-          <li className="flex gap-2"><TrainIcon className="mt-0.5" />{business.gettingHere.train}</li>
-          <li className="flex gap-2"><BikeIcon className="mt-0.5" />{business.gettingHere.bike}</li>
-        </ul>
+        {gettingHereHome}
       </div>
       <SiteLink href={href} className="button mt-8">{linkLabel}</SiteLink>
     </div>
@@ -298,6 +299,7 @@ function FindSign({ title, children, href, linkLabel }: Children & { title: stri
 }
 
 function FindHours() {
+  if (!business.hours.length) return null;
   return <div className="md:col-span-5 md:mt-6"><HoursBoard /></div>;
 }
 

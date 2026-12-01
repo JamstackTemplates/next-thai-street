@@ -1,0 +1,29 @@
+{
+  "domain": "khao-lime.example",
+  "values": {
+    "name": "Khao & Lime",
+    "thaiName": "ข้าวและมะนาว",
+    "timeZone": "Europe/London",
+    "description": "Khao & Lime serves flame-tossed Thai street food in Soho, London: basil stir-fries, slow-simmered curries and broth noodles, plus weekday lunch plates.",
+    "headline": "Flame-tossed Thai plates. Built to your heat.",
+    "introduction": "Charred noodles, fragrant curries and crisp herbs cooked fresh in Soho. Choose your spice level from mild to full Bangkok fire.",
+    "email": "kitchen@khao-lime.example",
+    "phone": "+44 20 7946 0184",
+    "address": {
+      "streetAddress": "48 Brewer Street, Soho",
+      "addressLocality": "London",
+      "addressRegion": "",
+      "postalCode": "W1F 9TG",
+      "addressCountry": "GB"
+    },
+    "hours": {
+      "monday": "11:30–21:00",
+      "tuesday": "11:30–21:00",
+      "wednesday": "11:30–21:00",
+      "thursday": "11:30–22:00",
+      "friday": "11:30–22:30",
+      "saturday": "12:00–22:30",
+      "sunday": ""
+    }
+  }
+}

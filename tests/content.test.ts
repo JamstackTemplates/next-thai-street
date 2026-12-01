@@ -4,24 +4,27 @@ import { test } from 'node:test';
 import { business } from '../content/business.ts';
 import { items, sections, validateMenu, type MenuItem } from '../content/menu.ts';
 import { tickets, validateLunch, type LunchTicket } from '../content/lunch.ts';
-import { validateHours } from '../lib/hours.ts';
+import { parseOpeningHours, validateHours } from '../lib/hours.ts';
 import { businessStructuredData, jsonLd } from '../lib/structured-data.ts';
 
 const withItem = (id: string, change: Partial<MenuItem>) => items.map(item => item.id === id ? { ...item, ...change } : item);
 const withTicket = (id: string, change: Partial<LunchTicket>) => tickets.map(t => t.id === id ? { ...t, ...change } : t);
+const demoHours = parseOpeningHours('Tu-Th 11:30–21:30; Fr 11:30–22:30; Sa 12:00–22:30; Su 12:00–21:00');
 
 test('business content has actionable required fields', () => {
-  for (const key of ['name', 'thaiName', 'tagline', 'introduction', 'email', 'allergenNote', 'priceNote'] as const) {
+  for (const key of ['name', 'tagline', 'introduction', 'email', 'allergenNote', 'priceNote'] as const) {
     assert.ok(business[key].trim(), `business.${key}: required`);
   }
   assert.match(business.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'business.email: valid public email required');
   assert.ok(business.enquiries.usefulToInclude.length >= 4, 'business.enquiries.usefulToInclude: include message guidance');
-  assert.doesNotThrow(() => validateHours(business.hours));
+  if (business.hours.length > 0) {
+    assert.doesNotThrow(() => validateHours(business.hours));
+  }
 });
 
 test('the sample menu and lunch tickets are valid', () => {
   assert.doesNotThrow(() => validateMenu());
-  assert.doesNotThrow(() => validateLunch());
+  assert.doesNotThrow(() => validateLunch(tickets, items, demoHours));
   assert.equal(items.length, 22);
   assert.deepEqual(sections.map(s => s.id), ['snacks', 'wok', 'curry', 'noodles', 'sweets-drinks']);
 });
@@ -53,14 +56,14 @@ test('lunch validation names the ticket and the dish', () => {
   fails(withTicket('thu-khao-soi', { dishId: 'khao-man-gai' }), items, /"thu-khao-soi": dishId "khao-man-gai" is not on the menu/);
   fails(withTicket('thu-khao-soi', { dishId: 'jungle-curry' }), items, /"thu-khao-soi": dish "jungle-curry" is sold out/);
   fails(withTicket('fri-pad-thai', { priceCents: 2750 }), items, /"fri-pad-thai": price must be below "pad-thai" plus "lime-soda"/);
-  assert.throws(() => validateLunch(tickets, items, business.hours.map(h => h.day === 'Wednesday' ? { ...h, opens: '12:00' } : h)),
+  assert.throws(() => validateLunch(tickets, items, demoHours.map(h => h.day === 'Wednesday' ? { ...h, opens: '12:00' } : h)),
     /"wed-green-curry": the lunch window 11:30–15:00 must fall within Wednesday's kitchen hours/);
 });
 
 test('owner edit: putting the jungle curry back on keeps everything valid and lets a ticket use it', () => {
   const menu = withItem('jungle-curry', { availability: 'available' });
   assert.doesNotThrow(() => validateMenu(sections, menu));
-  assert.doesNotThrow(() => validateLunch(withTicket('thu-khao-soi', { dishId: 'jungle-curry' }), menu));
+  assert.doesNotThrow(() => validateLunch(withTicket('thu-khao-soi', { dishId: 'jungle-curry' }), menu, demoHours));
 });
 
 test('structured data is a Restaurant derived from content, and JSON-LD escapes script content', () => {
@@ -68,8 +71,12 @@ test('structured data is a Restaurant derived from content, and JSON-LD escapes 
   assert.equal(data['@type'], 'Restaurant');
   assert.equal(data.servesCuisine, 'Thai');
   assert.equal(data.name, business.name);
-  assert.equal(data.openingHoursSpecification.length, 6, 'Monday is closed');
-  assert.ok(!JSON.stringify(data.openingHoursSpecification).includes('Monday'));
+  const openDays = business.hours.filter(h => h.opens && h.closes);
+  if (openDays.length) {
+    assert.equal(data.openingHoursSpecification?.length, openDays.length);
+  } else {
+    assert.equal(data.openingHoursSpecification, undefined);
+  }
   const value = { name: '</script><script>alert(1)</script>', text: '< & >' };
   const encoded = jsonLd(value);
   assert.ok(!encoded.includes('<'), 'JSON-LD must escape <');

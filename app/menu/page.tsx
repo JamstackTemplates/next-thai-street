@@ -8,7 +8,7 @@ import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Menu',
-  description: 'Soi Sabai’s menu: street snacks, wok dishes, curries, noodles and sweets, each on a five-step chilli scale, plus weekday lunch tickets.',
+  description: `${business.name}’s menu: street snacks, wok dishes, curries, noodles and sweets, each on a five-step chilli scale, plus weekday lunch tickets.`,
   alternates: { canonical: absoluteUrl('/menu/') },
 };
 

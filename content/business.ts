@@ -1,34 +1,39 @@
-// Soi Sabai's shared business details. Sample data for the Jamstacks gallery: replace every value
-// (especially the address, which is a public landmark used as a demo map pin) before publishing.
-import type { OpeningHours } from '../lib/hours.ts';
+// Shared business details. Name and description come from site.config.json;
+// setup literals live as top-level double-quoted exports below.
+import config from '../site.config.json' with { type: 'json' };
+import { parseOpeningHours, type OpeningHours } from '../lib/hours.ts';
+
+export const kitchenName = config.name;
+export const kitchenDescription = config.description;
+export const thaiName: string = "ซอยสบาย";
+export const headline: string = "Wok-hot Thai street food, as fiery as you like.";
+export const introduction: string = "Stir-fries, curries and noodles cooked to order on Melbourne’s friendliest soi. Pick your heat from mai phet to phet mak mak.";
+export const publicEmail = "hello@example.com";
+export const publicPhone: string = "(03) 5550 4127";
+export const mapAddress: string = "Queen Victoria Market, corner of Queen and Victoria Streets, Melbourne, VIC, 3000, AU";
+export const heroSignLocation: string = "Melbourne";
+export const openingSchedule: string = "Tu-Th 11:30–21:30; Fr 11:30–22:30; Sa 12:00–22:30; Su 12:00–21:00";
+export const openingHours = parseOpeningHours(openingSchedule);
 
 export interface Business {
-  /** Public display name; also update site.config.json's name when renaming. */
+  /** Public display name; derived from site.config.json's name. */
   name: string;
-  /** The name in Thai script, used beside the wordmark and on the soi signs. */
+  /** Optional name in Thai script, used beside the wordmark and on the soi signs. */
   thaiName: string;
-  /** Short line used in metadata and the social image alt text. */
+  /** Short hero headline used on Home, metadata and social image alt text. */
   tagline: string;
-  /** Plain-text introduction used for fallback metadata and structured data. */
+  /** Plain-text introduction used on Home, fallback metadata and structured data. */
   introduction: string;
   /** Public contact address, never a private notification destination. */
   email: string;
   /** Public number as written locally; blank hides it. */
   phone: string;
-  /** Postal address. `mapQuery` is what the map and directions links search for. */
-  address: {
-    street: string;
-    locality: string;
-    region: string;
-    postcode: string;
-    country: string;
-    countryCode: string;
-    mapQuery: string;
-  };
-  /** One line each: how to get here. */
-  gettingHere: { tram: string; train: string; bike: string };
+  /** Comma-joined postal address for display, maps and structured data; blank hides them. */
+  mapAddress: string;
+  /** City/suburb label shown on the hero shopfront sign; blank hides it. */
+  signLocation: string;
   /**
-   * Kitchen hours, one entry per weekday, in site.config.json's timeZone.
+   * Kitchen hours, one entry per weekday, in site.config.json's timeZone (or empty when blank).
    * Same-day intervals only: overnight hours fail validation.
    */
   hours: OpeningHours[];
@@ -48,35 +53,15 @@ export interface Business {
 }
 
 export const business: Business = {
-  name: 'Soi Sabai',
-  thaiName: 'ซอยสบาย',
-  tagline: 'Wok-hot Thai street food, as fiery as you like.',
-  introduction: 'Soi Sabai cooks wok-fired Thai street food in Melbourne: stir-fries, curries and noodles on a five-step chilli scale, with weekday lunch specials.',
-  email: 'hello@example.com',
-  phone: '(03) 5550 4127',
-  address: {
-    street: 'Queen Victoria Market, corner of Queen and Victoria Streets',
-    locality: 'Melbourne',
-    region: 'VIC',
-    postcode: '3000',
-    country: 'Australia',
-    countryCode: 'AU',
-    mapQuery: 'Queen Victoria Market, Queen St, Melbourne VIC 3000, Australia',
-  },
-  gettingHere: {
-    tram: 'Trams along Elizabeth and William Streets stop at the market.',
-    train: 'Flagstaff Station is a five-minute walk.',
-    bike: 'Bike hoops are on Queen Street.',
-  },
-  hours: [
-    { day: 'Monday' },
-    { day: 'Tuesday', opens: '11:30', closes: '21:30' },
-    { day: 'Wednesday', opens: '11:30', closes: '21:30' },
-    { day: 'Thursday', opens: '11:30', closes: '21:30' },
-    { day: 'Friday', opens: '11:30', closes: '22:30' },
-    { day: 'Saturday', opens: '12:00', closes: '22:30' },
-    { day: 'Sunday', opens: '12:00', closes: '21:00' },
-  ],
+  name: kitchenName,
+  thaiName,
+  tagline: headline,
+  introduction,
+  email: publicEmail,
+  phone: publicPhone,
+  mapAddress,
+  signLocation: heroSignLocation,
+  hours: openingHours,
   allergenNote: 'Our woks and fryers are shared, and we cook with peanuts, shellfish, fish sauce, gluten and soy every day. We can’t promise any dish is free of an allergen, so tell us about allergies when you order.',
   priceNote: 'Prices in AUD, GST included. Order and pay at the counter. Every dish is cooked to order.',
   enquiries: {
@@ -94,11 +79,13 @@ export const business: Business = {
 };
 
 /** One-line address for display and structured data. */
-export function addressLine(a = business.address): string {
-  return `${a.street}, ${a.locality} ${a.region} ${a.postcode}`;
+export function addressLine(address = business.mapAddress): string {
+  return address;
 }
 
-/** tel: link for the public phone number (Australian local format to +61). */
+/** tel: link for the public phone number. */
 export function phoneHref(phone = business.phone): string {
-  return `tel:+61${phone.replace(/\D/g, '').replace(/^0/, '')}`;
+  const trimmed = phone.trim();
+  if (trimmed.startsWith('+')) return `tel:+${trimmed.replace(/\D/g, '')}`;
+  return `tel:${trimmed.replace(/[^\d+]/g, '')}`;
 }

@@ -1,0 +1,401 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Website title",
+        "maxLength": 100
+      },
+      "thaiName": {
+        "type": "string",
+        "title": "Thai script name",
+        "maxLength": 60,
+        "description": "Optional Thai-script name shown beside the wordmark and on shopfront signs."
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120,
+        "description": "The main display headline on the homepage."
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "description": "Introduce your kitchen in your own words.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Physical address",
+        "description": "Shown on the public website and used for Google Maps.",
+        "additionalProperties": false,
+        "properties": {
+          "streetAddress": {
+            "type": "string",
+            "title": "Street address",
+            "maxLength": 150,
+            "ui": {
+              "autocomplete": "street-address"
+            }
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Town or city",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "Region",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postcode",
+            "maxLength": 30,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country",
+              "placeholder": "AU"
+            }
+          }
+        },
+        "required": [
+          "streetAddress",
+          "addressLocality",
+          "addressCountry"
+        ]
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Kitchen hours",
+        "description": "Use 24-hour times such as 11:30–21:30. Leave a day blank if you’re closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "11:30–21:30"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "11:30–21:30"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "11:30–21:30"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "11:30–21:30"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "11:30–22:30"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "12:00–22:30"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "12:00–21:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "components/kitchen-details.tsx": "f458c15f70ea8b3482412b7354879e59d91538840db30888f4988c33335d9d64",
+    "components/site-footer.tsx": "9f3bde1e2d6fe4518f06e03fa310483f6ea2d9ac21906bb4ce2c74e13345b07f",
+    "content/business.ts": "d698634398ce4ff84ee3051dcff21025aebc37d51d66dfa4a121569cc06696c5",
+    "site.config.json": "337fafdcc87515f0c72d68f68c8c88c6bdf950feea31db869da5a2440dc922b5"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "thaiName": {
+      "file": "content/business.ts",
+      "find": "\"ซอยสบาย\"",
+      "format": "tsValue"
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Wok-hot Thai street food, as fiery as you like.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"Stir-fries, curries and noodles cooked to order on Melbourne’s friendliest soi. Pick your heat from mai phet to phet mak mak.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"hello@example.com\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"(03) 5550 4127\"",
+      "format": "tsValue"
+    },
+    "address": {
+      "file": "content/business.ts",
+      "find": "\"Queen Victoria Market, corner of Queen and Victoria Streets, Melbourne, VIC, 3000, AU\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "(?<street>.+), (?<city>[^,]+), (?<region>[^,]+), (?<postal>[^,]+), (?<country>[A-Z]{2})",
+        "fields": {
+          "streetAddress": "street",
+          "addressLocality": "city",
+          "addressRegion": "region",
+          "postalCode": "postal",
+          "addressCountry": "country"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.streetAddress",
+              "address.addressLocality",
+              "address.addressRegion",
+              "address.postalCode",
+              "address.addressCountry"
+            ],
+            "separator": ", "
+          }
+        ]
+      }
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Tu-Th 11:30–21:30; Fr 11:30–22:30; Sa 12:00–22:30; Su 12:00–21:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Tu-Th (?<midweek>[^;]+); Fr (?<friday>[^;]+); Sa (?<saturday>[^;]+); Su (?<sunday>[^;]+)",
+        "fields": {
+          "tuesday": "midweek",
+          "wednesday": "midweek",
+          "thursday": "midweek",
+          "friday": "friday",
+          "saturday": "saturday",
+          "sunday": "sunday"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    }
+  },
+  "textReplacements": [
+    {
+      "whenChanged": [
+        "name"
+      ],
+      "file": "content/business.ts",
+      "find": "\"ซอยสบาย\"",
+      "format": "tsValue",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "\"Stir-fries, curries and noodles cooked to order on Melbourne’s friendliest soi. Pick your heat from mai phet to phet mak mak.\"",
+      "format": "tsValue",
+      "replace": "Stir-fries, curries and noodles cooked to order. Pick your heat from mai phet to phet mak mak."
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "\"Melbourne\"",
+      "format": "tsValue",
+      "fromField": "address.addressLocality",
+      "empty": ""
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "components/kitchen-details.tsx",
+      "find": "(\n  <ul className=\"mt-5 grid gap-1.5 text-[.98rem]\">\n    <li className=\"flex gap-2\"><TramIcon className=\"mt-0.5\" />Trams along Elizabeth and William Streets stop at the market.</li>\n    <li className=\"flex gap-2\"><TrainIcon className=\"mt-0.5\" />Flagstaff Station is a five-minute walk.</li>\n    <li className=\"flex gap-2\"><BikeIcon className=\"mt-0.5\" />Bike hoops are on Queen Street.</li>\n  </ul>\n)",
+      "replace": "null"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "components/kitchen-details.tsx",
+      "find": "(\n  <>\n    <li><TramIcon className=\"h-7 w-7\" />Trams along Elizabeth and William Streets stop at the market.</li>\n    <li><TrainIcon className=\"h-7 w-7\" />Flagstaff Station is a five-minute walk.</li>\n    <li><BikeIcon className=\"h-7 w-7\" />Bike hoops are on Queen Street.</li>\n  </>\n)",
+      "replace": "null"
+    },
+    {
+      "whenChanged": [
+        "name"
+      ],
+      "file": "components/site-footer.tsx",
+      "find": " Sample business for the Jamstacks gallery.",
+      "replace": ""
+    }
+  ]
+}
